@@ -1,0 +1,14 @@
+{
+  "pages": {
+    "/quiz/page": [
+      "static/chunks/060f9a97930f3d04.js",
+      "static/chunks/4384a57ca27456d9.css",
+      "static/chunks/bef3bb3f38921d56.js",
+      "static/chunks/aacfecb40219c769.js",
+      "static/chunks/b54203fb6461faf7.js",
+      "static/chunks/db8f8797ab57ee2a.js",
+      "static/chunks/8de370c3cbabf345.js",
+      "static/chunks/turbopack-3fe37b63b5f00889.js"
+    ]
+  }
+}
