@@ -1,10 +1,11 @@
 'use client';
 
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import { getAdventurerMessage } from "../../lib/utils";
 
-export default function Result() {
+// Create a separate component that uses useSearchParams
+function ResultContent() {
   const searchParams = useSearchParams();
   const token = searchParams.get("token");
   const scoreParam = searchParams.get("score");
@@ -60,5 +61,19 @@ export default function Result() {
         <p className="share-note">For Instagram DMs, please copy the link and paste it.</p>
       </div>
     </div>
+  );
+}
+
+// Loading component for Suspense fallback
+function ResultLoading() {
+  return <p className="loading-text">Loading your results...</p>;
+}
+
+// Main component that wraps ResultContent in Suspense
+export default function Result() {
+  return (
+    <Suspense fallback={<ResultLoading />}>
+      <ResultContent />
+    </Suspense>
   );
 }
