@@ -1,26 +1,299 @@
-@import "tailwindcss";
+/* --- FONT IMPORT --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
 
+/* --- COLOR & STYLE VARIABLES --- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --font-main: 'Poppins', sans-serif;
+  --c-light-bg: #e7eaf6;
+  --c-light-accent: #a2a8d3;
+  --c-dark-accent: #38598b;
+  --c-dark-bg: #113f67;
+  --c-text-light: #f0f4f8;
+  --c-text-dark: #0a192f;
+  --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 10px 15px rgba(0, 0, 0, 0.1);
+  --border-radius: 1rem; /* 16px */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* --- GLOBAL STYLES & BACKGROUND --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-main);
+  /* --- NEW GRADIENT BACKGROUND --- */
+  background: linear-gradient(135deg, var(--c-dark-bg), var(--c-dark-accent));
+  
+  color: var(--c-text-dark);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  position: relative; /* Needed for the static emoji layer */
+  overflow: hidden;
+}
+
+/*
+==============================================
+--- STATIC FOOD EMOJI BACKGROUND (Updated) ---
+==============================================
+*/
+body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0; /* Behind content but above body background */
+
+  /* This uses multiple background layers. Each emoji is an SVG data URI. */
+  background-image: 
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌶️%3C/text%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🧅%3C/text%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🥣%3C/text%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍽️%3C/text%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E☕%3C/text%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍰%3C/text%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍦%3C/text%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍞%3C/text%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍚%3C/text%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🥔%3C/text%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🥘%3C/text%3E%3C/svg%3E"); /* <-- ADDED EMOJI */
+
+  background-repeat: no-repeat;
+  
+  /* Each emoji has a different size */
+  background-size: 
+    40px, 50px, 45px, 40px, 45px,
+    50px, 40px, 55px, 50px, 45px,
+    60px; /* <-- ADDED SIZE */
+
+  /* Each emoji has a different "random" position */
+  background-position: 
+    10% 20%, 25% 10%, 40% 55%, 70% 80%, 20% 90%,
+    90% 60%, 10% 50%, 50% 15%, 30% 60%, 95% 5%,
+    75% 10%; /* <-- ADDED POSITION */
+  
+  opacity: 0.15;
+}
+
+
+/* --- GENERAL CONTAINER STYLES (Mobile First) --- */
+.home-container,
+.quiz-container,
+.result-container {
+  width: 100%;
+  max-width: 500px;
+  margin: auto;
+  padding: 2rem 1.5rem;
+  border-radius: var(--border-radius);
+  animation: fadeIn 0.5s ease-out;
+  position: relative; 
+  z-index: 1; /* Ensure content stays above the emoji layer */
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- HOME CONTAINER --- */
+.home-container {
+  background: rgba(17, 63, 103, 0.75);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+  color: var(--c-text-light);
+}
+
+.home-container h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.home-container p {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.home-container button {
+  background: var(--c-light-bg);
+  color: var(--c-dark-bg);
+  padding: 0.75rem 2rem;
+  border: none;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: var(--shadow-sm);
+}
+
+.home-container button:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+/* --- QUIZ & RESULT CONTAINER --- */
+.quiz-container,
+.result-container {
+  background-color: var(--c-light-bg);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+}
+
+.result-container h1 {
+  color: var(--c-dark-bg);
+  font-size: 1.75rem;
+  margin-bottom: 1rem;
+}
+
+.result-container p {
+  font-size: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.result-container span {
+  font-weight: 700;
+  color: var(--c-dark-accent);
+}
+
+/* --- PROGRESS BAR --- */
+.quiz-container::before {
+  content: attr(data-progress);
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--c-dark-accent);
+  margin-bottom: 0.75rem;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 10px;
+  background-color: var(--c-light-accent);
+  border-radius: 5px;
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--c-dark-bg);
+  border-radius: 5px;
+  transition: width 0.4s ease-in-out;
+  width: var(--progress-width, 0%);
+}
+
+/* --- QUESTION CARD --- */
+.question-card {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.question-card h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--c-text-dark);
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* --- OPTION & SUBMIT BUTTONS --- */
+.question-card button {
+  padding: 0.8rem 1rem;
+  border: 2px solid var(--c-light-accent);
+  border-radius: 0.75rem;
+  background-color: #fff;
+  color: var(--c-dark-accent);
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.question-card button:hover:not(:disabled) {
+  border-color: var(--c-dark-accent);
+  background-color: var(--c-light-bg);
+  transform: translateX(5px);
+}
+
+.question-card button.selected {
+  background-color: var(--c-dark-accent);
+  border-color: var(--c-dark-accent);
+  color: var(--c-text-light);
+}
+
+.question-card button:disabled {
+  cursor: default;
+}
+
+/* General button styles for Submit/Share */
+.submit-btn,
+.result-container button {
+  margin-top: 2rem;
+  padding: 0.75rem 2rem;
+  background: var(--c-dark-bg);
+  color: var(--c-text-light);
+  border: none;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: var(--shadow-sm);
+}
+
+.submit-btn:hover,
+.result-container button:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.submit-btn:disabled {
+  background: var(--c-light-accent);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* --- TABLET & DESKTOP RESPONSIVENESS --- */
+@media (min-width: 768px) {
+  .home-container,
+  .quiz-container,
+  .result-container {
+    padding: 3rem;
+  }
+
+  .home-container h1 {
+    font-size: 3rem;
+  }
+  
+  .question-card h2 {
+    font-size: 1.5rem;
+  }
 }
