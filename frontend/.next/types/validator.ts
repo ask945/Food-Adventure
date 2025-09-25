@@ -74,6 +74,15 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
   type __Unused = __Check
 }
 
+// Validate ../../src/app/share/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/share">> = Specific
+  const handler = {} as typeof import("../../src/app/share/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
 // Validate ../../src/app/api/og/route.tsx
 {
   type __IsExpected<Specific extends RouteHandlerConfig<"/api/og">> = Specific

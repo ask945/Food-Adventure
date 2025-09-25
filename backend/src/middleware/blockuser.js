@@ -1,5 +1,4 @@
 import { pool } from "../db.js"
-import { error } from "console";
 
 export default async function blockUser(req, res, next) {
     try {
