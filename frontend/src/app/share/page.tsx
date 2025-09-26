@@ -18,19 +18,19 @@ export async function generateMetadata({ searchParams }: SharePageProps): Promis
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
 
   return {
-    title: `Food Adventurer Score: ${score}/10 🍴`,
-    description: `I scored ${score} out of 10 on the Food Adventure Quiz! ${message}`,
+    title: `Food Adventurer Score: ${score}/80 🍴`,
+    description: `I scored ${score} out of 80 on the Food Adventure Quiz! ${message}`,
     openGraph: {
-      title: `Food Adventurer Score: ${score}/10 🍴`,
-      description: `I scored ${score} out of 10 on the Food Adventure Quiz! ${message}`,
-      url: `${baseUrl}/share?score=${score}&message=${encodeURIComponent(message)}`,
+      title: `Food Adventurer Score: ${score}/80 🍴`,
+      description: `I scored ${score} out of 80 on the Food Adventure Quiz! ${message}`,
+      url: baseUrl,
       siteName: 'Food Adventure Quiz',
       images: [
         {
           url: `${baseUrl}/api/og?score=${score}&message=${encodeURIComponent(message)}`,
           width: 1200,
           height: 630,
-          alt: `Food Adventurer Score: ${score}/10`,
+          alt: `Food Adventurer Score: ${score}/80`,
         },
       ],
       locale: 'en_US',
@@ -38,8 +38,8 @@ export async function generateMetadata({ searchParams }: SharePageProps): Promis
     },
     twitter: {
       card: 'summary_large_image',
-      title: `Food Adventurer Score: ${score}/10 🍴`,
-      description: `I scored ${score} out of 10 on the Food Adventure Quiz! ${message}`,
+      title: `Food Adventurer Score: ${score}/80 🍴`,
+      description: `I scored ${score} out of 80 on the Food Adventure Quiz! ${message}`,
       images: [`${baseUrl}/api/og?score=${score}&message=${encodeURIComponent(message)}`],
       creator: '@yourhandle', // Replace with your Twitter handle
     },

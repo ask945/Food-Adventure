@@ -81,7 +81,7 @@ export default function Result() {
     try {
       await navigator.share({
         title: 'Food Adventurer Score 🍴',
-        text: `I scored ${score} out of 10 on the Food Adventure Quiz! ${adventurerMessage}`,
+        text: `I scored ${score} out of 80 on the Food Adventure Quiz! ${adventurerMessage}`,
         url: shareUrl,
       });
     } catch (error) {
