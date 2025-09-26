@@ -1,13 +1,20 @@
 "use client";
+
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { getAdventurerMessage } from "@/lib/utils";
 
-// Component for the Circular Progress Bar (Corrected Version)
-const CircularProgressBar = ({ score, maxScore }: { score: number; maxScore: number }) => {
-  const radius = 90; // Increased from 70
+// Circular Progress Bar Component
+const CircularProgressBar = ({
+  score,
+  maxScore,
+}: {
+  score: number;
+  maxScore: number;
+}) => {
+  const radius = 90;
   const stroke = 12;
-  const normalizedRadius = radius - stroke * 2; // Fixed calculation
+  const normalizedRadius = radius - stroke * 2;
   const circumference = normalizedRadius * 2 * Math.PI;
   const strokeDashoffset = circumference - (score / maxScore) * circumference;
 
@@ -16,7 +23,7 @@ const CircularProgressBar = ({ score, maxScore }: { score: number; maxScore: num
       <svg height={radius * 2} width={radius * 2}>
         <circle
           className="progress-background"
-          stroke="#e6e6e6" // You can move this to CSS if preferred
+          stroke="#e6e6e6"
           fill="transparent"
           strokeWidth={stroke}
           r={normalizedRadius}
@@ -27,7 +34,7 @@ const CircularProgressBar = ({ score, maxScore }: { score: number; maxScore: num
           className="progress-bar"
           fill="transparent"
           strokeWidth={stroke}
-          strokeDasharray={circumference + ' ' + circumference}
+          strokeDasharray={`${circumference} ${circumference}`}
           style={{ strokeDashoffset }}
           r={normalizedRadius}
           cx={radius}
@@ -37,11 +44,13 @@ const CircularProgressBar = ({ score, maxScore }: { score: number; maxScore: num
           x="50%"
           y="50%"
           textAnchor="middle"
-          dominantBaseline="central" // This helps with vertical alignment of multi-line text
+          dominantBaseline="central"
           className="progress-text"
         >
-          <tspan x="50%" y="45%">{score}</tspan> {/* X and Y relative to text element */}
-          <tspan className="progress-label-text" x="50%" y="60%"> {/* A new class for specific label styling */}
+          <tspan x="50%" y="45%">
+            {score}
+          </tspan>
+          <tspan className="progress-label-text" x="50%" y="60%">
             out of {maxScore}
           </tspan>
         </text>
@@ -49,7 +58,6 @@ const CircularProgressBar = ({ score, maxScore }: { score: number; maxScore: num
     </div>
   );
 };
-
 
 export default function Result() {
   const searchParams = useSearchParams();
@@ -60,7 +68,6 @@ export default function Result() {
     const savedToken = localStorage.getItem("quizToken");
     if (token && token === savedToken) {
       const savedScore = localStorage.getItem("quizScore");
-      // Simulating a loading delay for the animation
       setTimeout(() => {
         if (savedScore) setScore(parseInt(savedScore, 10));
       }, 300);
@@ -68,56 +75,54 @@ export default function Result() {
   }, [token]);
 
   const handleShareScore = async () => {
-  if (score === null) return;
+    if (score === null) return;
 
-  const adventurerMessage = getAdventurerMessage(score);
-  const baseUrl = window.location.origin;
-  console.log("Inside handleShareScore");
-  // Create the share URL with query parameters for Open Graph
-  const shareUrl = `${baseUrl}/share?score=${score}&message=${encodeURIComponent(adventurerMessage)}&token=${token}`;
-  
-  // Check if Web Share API is available (mobile devices)
-  if (navigator.share) {
-    try {
-      await navigator.share({
-        title: 'Food Adventurer Score 🍴',
-        text: `I scored ${score} out of 80 on the Food Adventure Quiz! ${adventurerMessage}`,
-        url: shareUrl,
-      });
-    } catch (error) {
-      console.log('Error sharing:', error);
+    const adventurerMessage = getAdventurerMessage(score);
+    const baseUrl = window.location.origin;
+    const shareUrl = `${baseUrl}/share?score=${score}&message=${encodeURIComponent(
+      adventurerMessage
+    )}&token=${token}`;
+
+    // Use Web Share API if available
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: "Food Adventurer Score 🍴",
+          text: `I scored ${score} out of 80 on the Food Adventure Quiz! ${adventurerMessage}`,
+          url: shareUrl,
+        });
+      } catch {
+        copyToClipboard(shareUrl);
+      }
+    } else {
       copyToClipboard(shareUrl);
     }
-  } else {
-    copyToClipboard(shareUrl);
-  }
-};
+  };
 
-const copyToClipboard = async (url: string) => {
-  try {
-    await navigator.clipboard.writeText(url);
-    alert('Share link copied to clipboard!');
-  } catch (error) {
-    // Fallback for older browsers
-    const textArea = document.createElement('textarea');
-    textArea.value = url;
-    document.body.appendChild(textArea);
-    textArea.select();
-    document.execCommand('copy');
-    document.body.removeChild(textArea);
-    alert('Share link copied to clipboard!');
-  }
-};
+  const copyToClipboard = async (url: string) => {
+    try {
+      await navigator.clipboard.writeText(url);
+      alert("Share link copied to clipboard!");
+    } catch {
+      const textArea = document.createElement("textarea");
+      textArea.value = url;
+      document.body.appendChild(textArea);
+      textArea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textArea);
+      alert("Share link copied to clipboard!");
+    }
+  };
 
   if (score === null) return <p>Calculating your score...</p>;
-  
-  const adventurerMessage = getAdventurerMessage(score); // Assuming you call this here
+
+  const adventurerMessage = getAdventurerMessage(score);
 
   return (
     <div className="result-container">
       <h1>Food Adventurer Score 🍴</h1>
       <CircularProgressBar score={score} maxScore={80} />
-      <h2 className="adventurer-message">{adventurerMessage} Your adventure message here </h2>
+      <h2 className="adventurer-message">{adventurerMessage}</h2>
       <button onClick={handleShareScore}>Share My Score</button>
     </div>
   );

@@ -12,7 +12,6 @@ interface SharePageProps {
 }
 
 export async function generateMetadata({ searchParams }: SharePageProps): Promise<Metadata> {
-    console.log("inside share page");
   const score = searchParams.score ? parseInt(searchParams.score, 10) : 0;
   const message = searchParams.message || getAdventurerMessage(score);
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
@@ -40,11 +39,13 @@ export async function generateMetadata({ searchParams }: SharePageProps): Promis
       card: 'summary_large_image',
       title: `Food Adventurer Score: ${score}/80 🍴`,
       description: `I scored ${score} out of 80 on the Food Adventure Quiz! ${message}`,
-      images: [`${baseUrl}/api/og?score=${score}&message=${encodeURIComponent(message)}`],
+      images: [
+        `${baseUrl}/api/og?score=${score}&message=${encodeURIComponent(message)}`,
+      ],
       creator: '@yourhandle', // Replace with your Twitter handle
     },
     robots: {
-      index: false, // Prevent indexing of share pages
+      index: false,
       follow: false,
     },
   };
@@ -54,11 +55,16 @@ export default function SharePage({ searchParams }: SharePageProps) {
   const score = searchParams.score ? parseInt(searchParams.score, 10) : null;
   const token = searchParams.token;
 
-  // Redirect to the main result page
+  // Redirect to the main result page if token is valid
   if (score !== null && token) {
     redirect(`/result?token=${token}`);
   }
 
-  // Fallback redirect to home
-  redirect('/');
+  // Redirect to home if score or token is missing
+  if (!score || !token) {
+    redirect('/');
+  }
+
+  // Optional: fallback UI (won’t actually render due to redirects)
+  return null;
 }
