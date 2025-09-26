@@ -1,4 +1,3 @@
-import { count } from "console";
 import { pool } from "../db.js";
 
 export async function getCountsOfQuestions(questionId){

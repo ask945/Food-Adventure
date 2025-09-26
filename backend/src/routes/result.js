@@ -1,7 +1,6 @@
 import { pool } from "../db.js";
 import express from "express";
 import { getCountsOfQuestions,computeRanks } from "../services/scoring.js";
-import { error } from "console";
 
 const router = express.Router();
 
