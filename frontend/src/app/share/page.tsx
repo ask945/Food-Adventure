@@ -1,7 +1,7 @@
 // app/share/page.tsx
-import { Metadata } from 'next';
-import { redirect } from 'next/navigation';
-import { getAdventurerMessage } from '@/lib/utils';
+import Link from "next/link";
+import { getAdventurerMessage } from "@/lib/utils";
+import { Metadata } from "next";
 
 interface SharePageProps {
   searchParams: {
@@ -11,10 +11,13 @@ interface SharePageProps {
   };
 }
 
-export async function generateMetadata({ searchParams }: SharePageProps): Promise<Metadata> {
+// ✅ Metadata (OG + Twitter Card)
+export async function generateMetadata(
+  { searchParams }: SharePageProps
+): Promise<Metadata> {
   const score = searchParams.score ? parseInt(searchParams.score, 10) : 0;
   const message = searchParams.message || getAdventurerMessage(score);
-  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
 
   return {
     title: `Food Adventurer Score: ${score}/80 🍴`,
@@ -22,49 +25,74 @@ export async function generateMetadata({ searchParams }: SharePageProps): Promis
     openGraph: {
       title: `Food Adventurer Score: ${score}/80 🍴`,
       description: `I scored ${score} out of 80 on the Food Adventure Quiz! ${message}`,
-      url: baseUrl,
-      siteName: 'Food Adventure Quiz',
+      url: baseUrl + "/share", // always the base URL
+      siteName: "Food Adventure Quiz",
       images: [
         {
-          url: `${baseUrl}/api/og?score=${score}&message=${encodeURIComponent(message)}`,
+          url: `${baseUrl}/api/og?score=${score}&message=${encodeURIComponent(
+            message
+          )}`,
           width: 1200,
           height: 630,
           alt: `Food Adventurer Score: ${score}/80`,
         },
       ],
-      locale: 'en_US',
-      type: 'website',
+      locale: "en_US",
+      type: "website",
     },
     twitter: {
-      card: 'summary_large_image',
+      card: "summary_large_image",
       title: `Food Adventurer Score: ${score}/80 🍴`,
       description: `I scored ${score} out of 80 on the Food Adventure Quiz! ${message}`,
       images: [
         `${baseUrl}/api/og?score=${score}&message=${encodeURIComponent(message)}`,
       ],
-      creator: '@yourhandle', // Replace with your Twitter handle
+      creator: "@yourhandle",
     },
     robots: {
-      index: false,
-      follow: false,
+      index: true,
+      follow: true,
     },
   };
 }
 
+// ✅ Share Preview Page
 export default function SharePage({ searchParams }: SharePageProps) {
   const score = searchParams.score ? parseInt(searchParams.score, 10) : null;
   const token = searchParams.token;
+  const message = searchParams.message || getAdventurerMessage(score || 0);
 
-  // Redirect to the main result page if token is valid
-  if (score !== null && token) {
-    redirect(`/result?token=${token}`);
-  }
-
-  // Redirect to home if score or token is missing
   if (!score || !token) {
-    redirect('/');
+    return (
+      <div className="share-preview">
+        <h1>Invalid Share Link</h1>
+        <Link href="/">Go Home</Link>
+      </div>
+    );
   }
 
-  // Optional: fallback UI (won’t actually render due to redirects)
-  return null;
+  return (
+    <div className="share-preview" style={{ textAlign: "center", marginTop: "50px" }}>
+      <h1>Food Adventurer Score 🍴</h1>
+      <p>
+        You scored <strong>{score}</strong> out of 80!
+      </p>
+      <p>{message}</p>
+
+      <Link href={`/result?token=${token}`}>
+        <button
+          style={{
+            marginTop: "20px",
+            padding: "10px 20px",
+            backgroundColor: "#4f46e5",
+            color: "white",
+            borderRadius: "8px",
+            fontWeight: "bold",
+          }}
+        >
+          See Full Results
+        </button>
+      </Link>
+    </div>
+  );
 }

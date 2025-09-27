@@ -11,7 +11,7 @@ export async function GET(request: NextRequest) {
     const message = searchParams.get('message') || 'Complete the Food Adventure Quiz!';
 
     const scoreNum = parseInt(score, 10);
-    const maxScore = 10;
+    const maxScore = 80;
     
     // Calculate progress percentage for visual representation
     const progressPercentage = (scoreNum / maxScore) * 100;
