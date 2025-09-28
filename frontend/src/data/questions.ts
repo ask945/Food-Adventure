@@ -205,8 +205,8 @@ export const questions: Question[] = [
     id: 20,
     question: "Finally, the foodie identity check: Rasgulla is famously claimed as a traditional sweet of which Indian state?",
     options: [
-      { label: "Odisha", value: 2 },
-      { label: "West Bengal", value: 4 },
+      { label: "Odisha", value: 4 },
+      { label: "West Bengal", value: 2 },
     ],
   },
 ];

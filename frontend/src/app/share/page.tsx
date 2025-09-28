@@ -19,10 +19,10 @@ export async function generateMetadata(
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
 
   return {
-    title: `Food Adventurer Score: ${score}/80 🍴`,
+    title: `I scored ${score} in Food Adventurer Quiz🍴`,
     description: `I scored ${score} out of 80 on the Food Adventure Quiz! ${message}`,
     openGraph: {
-      title: `Food Adventurer Score: ${score}/80 🍴`,
+      title: `I scored ${score} in Food Adventurer Quiz🍴`,
       description: `I scored ${score} out of 80 on the Food Adventure Quiz! ${message}`,
       url: baseUrl,
       siteName: "Food Adventure Quiz",
