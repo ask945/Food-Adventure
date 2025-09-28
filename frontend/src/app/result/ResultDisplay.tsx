@@ -113,7 +113,9 @@ export default function ResultDisplay() {
     }
   };
 
-  if (score === null) return <p>Calculating your score...</p>;
+  if (score === null) return (<div className="loader-container">
+      <div className="loader"></div>
+    </div>);
 
   const adventurerMessage = getAdventurerMessage(score);
 

@@ -8,5 +8,9 @@ export default function ShareRedirect() {
   useEffect(() => {
     router.replace("/");
   }, [router]);
-  return <p>Redirecting...</p>;
+  return (
+    <div className="loader-container">
+      <div className="loader"></div>
+    </div>
+  )
 }
