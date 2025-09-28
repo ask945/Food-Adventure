@@ -1,7 +1,5 @@
-/* --- FONT IMPORT --- */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
 
-/* --- COLOR & STYLE VARIABLES --- */
 :root {
   --font-main: 'Poppins', sans-serif;
   --c-light-bg: #e7eaf6;
@@ -15,7 +13,6 @@
   --border-radius: 1rem; /* 16px */
 }
 
-/* --- GLOBAL STYLES & BACKGROUND --- */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -24,16 +21,14 @@
 
 body {
   font-family: var(--font-main);
-  /* --- NEW GRADIENT BACKGROUND --- */
   background: linear-gradient(135deg, var(--c-dark-bg), var(--c-dark-accent));
-  
   color: var(--c-text-dark);
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  position: relative; /* Needed for the static emoji layer */
+  position: relative;
   overflow: hidden;
 }
 
@@ -47,7 +42,7 @@ body {
   border-radius: var(--border-radius);
   animation: fadeIn 0.5s ease-out;
   position: relative; 
-  z-index: 1; /* Ensure content stays above the emoji layer */
+  z-index: 1;
 }
 
 @keyframes fadeIn {
@@ -61,7 +56,6 @@ body {
   }
 }
 
-/* --- HOME CONTAINER --- */
 .home-container {
   background: rgba(17, 63, 103, 0.75);
   backdrop-filter: blur(12px);
@@ -102,7 +96,6 @@ body {
   box-shadow: var(--shadow-md);
 }
 
-/* --- QUIZ & RESULT CONTAINER --- */
 .quiz-container,
 .result-container {
   background-color: var(--c-light-bg);
@@ -126,7 +119,6 @@ body {
   color: var(--c-dark-accent);
 }
 
-/* --- PROGRESS BAR --- */
 .quiz-container::before {
   content: attr(data-progress);
   display: block;
@@ -153,7 +145,6 @@ body {
   width: var(--progress-width, 0%);
 }
 
-/* --- QUESTION CARD --- */
 .question-card {
   background: #fff;
   padding: 1.5rem;
@@ -175,7 +166,6 @@ body {
   gap: 0.75rem;
 }
 
-/* --- OPTION & SUBMIT BUTTONS --- */
 .question-card button {
   padding: 0.8rem 1rem;
   border: 2px solid var(--c-light-accent);
@@ -205,7 +195,6 @@ body {
   cursor: default;
 }
 
-/* General button styles for Submit/Share */
 .submit-btn,
 .result-container button {
   margin-top: 2rem;
@@ -234,7 +223,6 @@ body {
   box-shadow: none;
 }
 
-/* --- TABLET & DESKTOP RESPONSIVENESS --- */
 @media (min-width: 768px) {
   .home-container,
   .quiz-container,
@@ -260,24 +248,24 @@ body {
 }
 
 .progress-container svg {
-  overflow: visible; /* Prevents clipping */
+  overflow: visible; 
 }
 
 .progress-background {
   stroke: var(--c-light-accent);
-  opacity: 0.3; /* Reduced opacity for better contrast */
+  opacity: 0.3; 
 }
 
 .progress-bar {
   stroke: var(--c-dark-bg);
   stroke-linecap: round;
   transition: stroke-dashoffset 1s cubic-bezier(0.65, 0, 0.35, 1);
-  transform-origin: center; /* Center the rotation */
+  transform-origin: center;
 }
 
 .progress-text {
   font-family: var(--font-main);
-  font-size: 2.75rem; /* 44px */
+  font-size: 2.75rem;
   font-weight: 700;
   fill: var(--c-dark-bg);
 }
@@ -303,7 +291,7 @@ body {
   left: 0;
   width: 100%;
   height: 100%;
-  z-index: 0; /* behind content */
+  z-index: 0; 
   pointer-events: none;
 }
 

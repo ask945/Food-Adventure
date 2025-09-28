@@ -1,7 +1,6 @@
 "use client";
 import { JSX, useEffect, useState } from "react";
 
-
 export default function Background() {
   const [emojiElements, setEmojiElements] = useState<JSX.Element[]>([]);
 
@@ -14,11 +13,11 @@ export default function Background() {
       const e = emojis[Math.floor(Math.random() * emojis.length)];
       const top = Math.random() * 100;
       const left = Math.random() * 100;
-      const size = 20 + Math.random() * 20; // font size in px
-      const duration = 20 + Math.random() * 20; // animation duration in seconds
-      const xOffset = Math.random() * 100 - 50; // horizontal movement
-      const yOffset = Math.random() * 20 - 10; // vertical movement
-      const rotation = Math.random() * 360; // rotation degree
+      const size = 20 + Math.random() * 20; 
+      const duration = 20 + Math.random() * 20; 
+      const xOffset = Math.random() * 100 - 50; 
+      const yOffset = Math.random() * 20 - 10; 
+      const rotation = Math.random() * 360;
 
       elements.push(
         <span

@@ -1,5 +1,3 @@
-// components/QuestionCard.tsx
-
 import { Question } from "../data/questions";
 
 interface Props {

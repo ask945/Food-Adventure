@@ -41,15 +41,16 @@ export const questions: Question[] = [
     ],
   },
   {
-    id: 4,
-    question: "Rogan Josh, the rich Kashmiri lamb curry, lands on your plate. What’s your reaction?",
-    options: [
-      { label: "No meat", value: 1 },
-      { label: "Maybe once", value: 2 },
-      { label: "Yes, I’d enjoy it", value: 3 },
-      { label: "Big fan of Kashmiri flavors", value: 4 },
-    ],
-  },
+  id: 4,
+  question: "Kashmiri Pulao—a mildly sweet, aromatic rice dish cooked with saffron, dry fruits, nuts, and sometimes fresh fruits. How do you feel about it?",
+  options: [
+    { label: "Don’t like sweet rice", value: 1 },
+    { label: "Maybe once", value: 2 },
+    { label: "Yes, I’d try", value: 3 },
+    { label: "Love the sweet-savory flavors!", value: 4 },
+  ],
+},
+
   {
     id: 5,
     question: "Sweet or savory—Fafda and Jalebi together as a snack?",
@@ -192,12 +193,12 @@ export const questions: Question[] = [
   },
   {
     id: 19,
-    question: "You land in a new city and spot a busy pani puri stall with a long line. Do you join?",
+    question: "You land in Mumbai and spot a busy vada pav stall with a long line. Do you join?",
     options: [
       { label: "No way", value: 1 },
       { label: "Maybe, if it looks clean", value: 2 },
       { label: "Yes, I’d try", value: 3 },
-      { label: "Definitely, pani puri is life", value: 4 },
+      { label: "Definitely, Vada Pav is life", value: 4 },
     ],
   },
   {

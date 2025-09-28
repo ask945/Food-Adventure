@@ -11,7 +11,6 @@ interface SharePageProps {
   };
 }
 
-// ✅ Metadata (OG + Twitter Card)
 export async function generateMetadata(
   { searchParams }: SharePageProps
 ): Promise<Metadata> {
@@ -19,16 +18,13 @@ export async function generateMetadata(
   const message = searchParams.message || getAdventurerMessage(score);
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
 
-  // full unique share URL
-  const shareUrl = `https://food-adventure.vercel.app`;
-
   return {
     title: `Food Adventurer Score: ${score}/80 🍴`,
     description: `I scored ${score} out of 80 on the Food Adventure Quiz! ${message}`,
     openGraph: {
       title: `Food Adventurer Score: ${score}/80 🍴`,
       description: `I scored ${score} out of 80 on the Food Adventure Quiz! ${message}`,
-      url: shareUrl,
+      url: baseUrl,
       siteName: "Food Adventure Quiz",
       images: [
         {
@@ -59,8 +55,6 @@ export async function generateMetadata(
   };
 }
 
-
-// ✅ Share Preview Page
 export default function SharePage() {
   return <ShareRedirect/>;
 }

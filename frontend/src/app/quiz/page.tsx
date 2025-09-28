@@ -1,5 +1,3 @@
-// app/quiz/page.tsx
-
 "use client";
 import { questions } from "../../data/questions";
 import QuestionCard from '../../components/QuestionCard';
@@ -12,7 +10,6 @@ console.log(API_URL)
 export default function Quiz() {
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  // Add a loading state for the submit button
   const [isSubmitting, setIsSubmitting] = useState(false);
   const router = useRouter();
 
@@ -27,12 +24,8 @@ export default function Quiz() {
     }, 300);
   };
 
-  // --- MODIFICATION START ---
-  // Convert handleSubmit to an async function to handle the API call
   const handleSubmit = async () => {
-    setIsSubmitting(true); // Disable button while processing
-
-    // Format the answers object into the array structure the backend expects
+    setIsSubmitting(true); 
     const formattedAnswers = Object.entries(answers).map(([qId, val]) => ({
       question_id: Number(qId),
       option_value: val,
@@ -53,15 +46,13 @@ export default function Quiz() {
       });
 
       if (!response.ok) {
-        // Handle server errors (e.g., token already used)
         const errorData = await response.json();
         alert(`Error: ${errorData.error || 'Something went wrong'}`);
-        return; // Stop execution if there's an error
+        return;
       }
 
       const result = await response.json();
       
-      // Store the token and the score *received from the backend*
       localStorage.setItem('quizToken', token);
       localStorage.setItem('quizScore', result.totalscore.toString());
       
@@ -71,11 +62,9 @@ export default function Quiz() {
       console.error("Failed to submit quiz:", error);
       alert("There was an issue connecting to the server. Please try again.");
     } finally {
-      setIsSubmitting(false); // Re-enable button
+      setIsSubmitting(false);
     }
   };
-  // --- MODIFICATION END ---
-
 
   const answeredCount = Object.keys(answers).length;
   const isQuizComplete = answeredCount === questions.length;
