@@ -2,7 +2,9 @@ import { Suspense } from "react";
 import ResultDisplay from "./ResultDisplay";
 
 function ResultFallback() {
-  return <p>Loading your results...</p>;
+  return (<div className="loader-container">
+      <div className="loader"></div>
+    </div>)
 }
 
 export default function ResultPage() {
