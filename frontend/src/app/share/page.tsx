@@ -1,7 +1,7 @@
-// app/share/page.tsx
-import Link from "next/link";
+
 import { getAdventurerMessage } from "@/lib/utils";
 import { Metadata } from "next";
+import ShareRedirect from "./ShareRedirect";
 
 interface SharePageProps {
   searchParams: {
@@ -61,42 +61,6 @@ export async function generateMetadata(
 
 
 // ✅ Share Preview Page
-export default function SharePage({ searchParams }: SharePageProps) {
-  const score = searchParams.score ? parseInt(searchParams.score, 10) : null;
-  const token = searchParams.token;
-  const message = searchParams.message || getAdventurerMessage(score || 0);
-
-  if (!score || !token) {
-    return (
-      <div className="share-preview">
-        <h1>Invalid Share Link</h1>
-        <Link href="/">Go Home</Link>
-      </div>
-    );
-  }
-
-  return (
-    <div className="share-preview" style={{ textAlign: "center", marginTop: "50px" }}>
-      <h1>Food Adventurer Score 🍴</h1>
-      <p>
-        You scored <strong>{score}</strong> out of 80!
-      </p>
-      <p>{message}</p>
-
-      <Link href={`/result?token=${token}`}>
-        <button
-          style={{
-            marginTop: "20px",
-            padding: "10px 20px",
-            backgroundColor: "#4f46e5",
-            color: "white",
-            borderRadius: "8px",
-            fontWeight: "bold",
-          }}
-        >
-          See Full Results
-        </button>
-      </Link>
-    </div>
-  );
+export default function SharePage() {
+  return <ShareRedirect/>;
 }

@@ -1,8 +1,9 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState, Suspense } from "react";
+import { useEffect, useState, Suspense, use } from "react";
 import { getAdventurerMessage } from "@/lib/utils";
+import router from "next/router";
 
 // CircularProgressBar component code remains the same...
 const CircularProgressBar = ({
