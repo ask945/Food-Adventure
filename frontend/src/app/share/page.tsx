@@ -19,13 +19,18 @@ export async function generateMetadata(
   const message = searchParams.message || getAdventurerMessage(score);
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
 
+  // full unique share URL
+  const shareUrl = `${baseUrl}/share?score=${score}&message=${encodeURIComponent(
+    message
+  )}&token=${searchParams.token || ""}`;
+
   return {
     title: `Food Adventurer Score: ${score}/80 🍴`,
     description: `I scored ${score} out of 80 on the Food Adventure Quiz! ${message}`,
     openGraph: {
       title: `Food Adventurer Score: ${score}/80 🍴`,
       description: `I scored ${score} out of 80 on the Food Adventure Quiz! ${message}`,
-      url: baseUrl + "/share", // always the base URL
+      url: shareUrl,
       siteName: "Food Adventure Quiz",
       images: [
         {
@@ -55,6 +60,7 @@ export async function generateMetadata(
     },
   };
 }
+
 
 // ✅ Share Preview Page
 export default function SharePage({ searchParams }: SharePageProps) {

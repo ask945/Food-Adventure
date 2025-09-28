@@ -162,6 +162,10 @@ export async function GET(request: NextRequest) {
       {
         width: 1200,
         height: 630,
+        headers: {
+          "Content-Type": "image/png", // 👈 important for crawlers
+          "Cache-Control": "public, max-age=3600, immutable",
+        },
       }
     );
   } catch (e: unknown) {
