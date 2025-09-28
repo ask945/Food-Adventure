@@ -20,9 +20,7 @@ export async function generateMetadata(
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
 
   // full unique share URL
-  const shareUrl = `${baseUrl}/share?score=${score}&message=${encodeURIComponent(
-    message
-  )}&token=${searchParams.token || ""}`;
+  const shareUrl = `https://food-adventure.vercel.app`;
 
   return {
     title: `Food Adventurer Score: ${score}/80 🍴`,
